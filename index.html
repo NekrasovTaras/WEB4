@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прогноз погоды</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <h1><i class="fas fa-cloud-sun"></i> Прогноз погоды</h1>
+                <button id="refresh-btn" class="btn refresh-btn">
+                    <i class="fas fa-sync-alt"></i> Обновить
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="container">
+                <div id="loading-state" class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Загрузка данных о погоде...</p>
+                </div>
+
+                <div id="error-state" class="error-state hidden">
+                    <div class="error-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>Произошла ошибка</h3>
+                    <p id="error-message"></p>
+                    <button id="retry-btn" class="btn btn-primary">Попробовать снова</button>
+                </div>
+
+                <div id="geo-prompt-state" class="geo-prompt-state hidden">
+                    <div class="geo-prompt-content">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Определить ваше местоположение?</h3>
+                        <p>Мы можем автоматически показать погоду в вашем городе</p>
+                        <div class="geo-prompt-buttons">
+                            <button id="allow-geo-btn" class="btn btn-primary">
+                                <i class="fas fa-check"></i> Разрешить
+                            </button>
+                            <button id="deny-geo-btn" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Добавить вручную
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="app-interface" class="hidden">
+                    <section class="cities-panel">
+                        <div class="section-header">
+                            <h2><i class="fas fa-map-marker-alt"></i> Мои города</h2>
+                            <button id="add-city-btn" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Добавить город
+                            </button>
+                        </div>
+                        
+                        <div class="cities-list" id="cities-list">
+                        </div>
+                    </section>
+
+                    <section class="weather-forecast">
+                        <div class="section-header">
+                            <h2 id="current-city-title"></h2>
+                            <div class="forecast-period">
+                                <span>Прогноз на 3 дня</span>
+                            </div>
+                        </div>
+                        
+                        <div class="forecast-cards" id="forecast-cards">
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <div class="footer-content">
+                <p>Лабораторная работа по веб-разработке</p>
+                <p>Выполнил Некрасов Тарас ^-^</p>
+                <p>Данные о погоде брал с Open-Meteo</p>
+            </div>
+        </footer>
+    </div>
+
+    <div id="add-city-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-city"></i> Добавить город</h3>
+                <button id="close-modal-btn" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="city-input">Название города:</label>
+                    <input type="text" id="city-input" placeholder="Введите название города...">
+                    <div class="autocomplete-container">
+                        <div id="autocomplete-list" class="autocomplete-list"></div>
+                    </div>
+                    <div id="city-error" class="error-message hidden"></div>
+                </div>
+                <div class="modal-actions">
+                    <button id="cancel-btn" class="btn btn-secondary">Отмена</button>
+                    <button id="save-city-btn" class="btn btn-primary">Добавить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="modal-overlay"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

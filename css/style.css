@@ -1,0 +1,503 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+--primary-color: #3498db;
+--secondary-color: #2ecc71;
+--danger-color: #e74c3c;
+--warning-color: #f39c12;
+--dark-color: #2c3e50;
+--light-color: #ecf0f1;
+--gray-color: #95a5a6;
+--shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+--border-radius: 12px;
+--transition: all 0.3s ease;
+}
+
+body {
+font-family: 'Inter', sans-serif;
+background: linear-gradient(135deg, #1a2980, #26d0ce);
+color: var(--dark-color);
+min-height: 100vh;
+line-height: 1.6;
+}
+
+.app-container {
+display: flex;
+flex-direction: column;
+min-height: 100vh;
+}
+
+.app-header {
+background-color: rgba(255, 255, 255, 0.95);
+box-shadow: var(--shadow);
+padding: 1rem 0;
+position: sticky;
+top: 0;
+z-index: 100;
+}
+
+.header-content {
+display: flex;
+justify-content: space-between;
+align-items: center;
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 1.5rem;
+}
+
+.app-header h1 {
+font-size: 1.8rem;
+color: var(--primary-color);
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+
+.main-content {
+flex: 1;
+padding: 2rem 1.5rem;
+}
+
+.container {
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.loading-state, .error-state {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 4rem 2rem;
+text-align: center;
+}
+
+.spinner {
+width: 60px;
+height: 60px;
+border: 5px solid var(--light-color);
+border-top: 5px solid var(--primary-color);
+border-radius: 50%;
+animation: spin 1s linear infinite;
+margin-bottom: 1.5rem;
+}
+
+@keyframes spin {
+0% { transform: rotate(0deg); }
+100% { transform: rotate(360deg); }
+}
+
+.error-icon {
+font-size: 4rem;
+color: var(--danger-color);
+margin-bottom: 1.5rem;
+}
+
+.error-state h3 {
+font-size: 1.8rem;
+margin-bottom: 1rem;
+color: var(--danger-color);
+}
+
+.cities-panel {
+background-color: rgba(255, 255, 255, 0.9);
+border-radius: var(--border-radius);
+padding: 1.5rem;
+margin-bottom: 2rem;
+box-shadow: var(--shadow);
+}
+
+.section-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 1.5rem;
+}
+
+.section-header h2 {
+font-size: 1.5rem;
+color: var(--dark-color);
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+
+.cities-list {
+display: flex;
+flex-wrap: wrap;
+gap: 1rem;
+}
+
+.city-card {
+background-color: white;
+border-radius: var(--border-radius);
+padding: 1.2rem;
+box-shadow: var(--shadow);
+transition: var(--transition);
+cursor: pointer;
+flex: 1;
+min-width: 200px;
+border: 2px solid transparent;
+}
+
+.city-card:hover {
+transform: translateY(-3px);
+box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.city-card.active {
+border-color: var(--primary-color);
+background-color: rgba(52, 152, 219, 0.05);
+}
+
+.city-card-header {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+margin-bottom: 0.8rem;
+}
+
+.city-name {
+font-weight: 600;
+font-size: 1.2rem;
+}
+
+.current-location-badge {
+background-color: var(--secondary-color);
+color: white;
+padding: 0.2rem 0.6rem;
+border-radius: 20px;
+font-size: 0.8rem;
+font-weight: 500;
+}
+
+.city-temp {
+font-size: 1.8rem;
+font-weight: 700;
+color: var(--primary-color);
+margin-bottom: 0.5rem;
+}
+
+.city-weather {
+color: var(--gray-color);
+font-size: 0.9rem;
+}
+
+.delete-city-btn {
+background: none;
+border: none;
+color: var(--danger-color);
+cursor: pointer;
+font-size: 1.2rem;
+padding: 0.2rem;
+border-radius: 50%;
+transition: var(--transition);
+}
+
+.delete-city-btn:hover {
+background-color: rgba(231, 76, 60, 0.1);
+}
+
+.weather-forecast {
+background-color: rgba(255, 255, 255, 0.9);
+border-radius: var(--border-radius);
+padding: 1.5rem;
+box-shadow: var(--shadow);
+}
+
+.forecast-cards {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 1.5rem;
+}
+
+.forecast-card {
+background-color: white;
+border-radius: var(--border-radius);
+padding: 1.5rem;
+box-shadow: var(--shadow);
+text-align: center;
+transition: var(--transition);
+}
+
+.forecast-card:hover {
+transform: translateY(-5px);
+}
+
+.forecast-date {
+font-weight: 600;
+color: var(--dark-color);
+margin-bottom: 1rem;
+font-size: 1.1rem;
+}
+
+.forecast-icon {
+font-size: 3.5rem;
+margin: 1rem 0;
+color: var(--primary-color);
+}
+
+.forecast-temp {
+font-size: 2.2rem;
+font-weight: 700;
+color: var(--primary-color);
+margin-bottom: 0.5rem;
+}
+
+.forecast-description {
+color: var(--gray-color);
+margin-bottom: 1rem;
+font-size: 1rem;
+}
+
+.forecast-details {
+display: flex;
+justify-content: space-around;
+border-top: 1px solid #eee;
+padding-top: 1rem;
+}
+
+.detail-item {
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+
+.detail-value {
+font-weight: 600;
+color: var(--dark-color);
+}
+
+.detail-label {
+font-size: 0.8rem;
+color: var(--gray-color);
+margin-top: 0.2rem;
+}
+
+.btn {
+padding: 0.7rem 1.5rem;
+border: none;
+border-radius: var(--border-radius);
+font-family: 'Inter', sans-serif;
+font-weight: 600;
+cursor: pointer;
+transition: var(--transition);
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 0.5rem;
+}
+
+.btn-primary {
+background-color: var(--primary-color);
+color: white;
+}
+
+.btn-primary:hover {
+background-color: #2980b9;
+transform: translateY(-2px);
+}
+
+.btn-secondary {
+background-color: var(--gray-color);
+color: white;
+}
+
+.btn-secondary:hover {
+background-color: #7f8c8d;
+}
+
+.refresh-btn {
+background-color: var(--light-color);
+color: var(--dark-color);
+}
+
+.refresh-btn:hover {
+background-color: #d5dbdb;
+}
+
+.modal {
+position: fixed;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+background-color: white;
+border-radius: var(--border-radius);
+z-index: 1000;
+max-width: 500px;
+width: 90%;
+max-height: 90vh;
+overflow-y: auto;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal-overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background-color: rgba(0, 0, 0, 0.5);
+z-index: 999;
+}
+
+.modal-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 1.5rem;
+border-bottom: 1px solid #eee;
+}
+
+.modal-header h3 {
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+
+.close-btn {
+background: none;
+border: none;
+font-size: 1.8rem;
+cursor: pointer;
+color: var(--gray-color);
+transition: var(--transition);
+}
+
+.close-btn:hover {
+color: var(--danger-color);
+}
+
+.modal-body {
+padding: 1.5rem;
+}
+
+.form-group {
+margin-bottom: 1.5rem;
+}
+
+.form-group label {
+display: block;
+margin-bottom: 0.5rem;
+font-weight: 600;
+color: var(--dark-color);
+}
+
+#city-input {
+width: 100%;
+padding: 0.8rem;
+border: 2px solid #ddd;
+border-radius: var(--border-radius);
+font-family: 'Inter', sans-serif;
+font-size: 1rem;
+transition: var(--transition);
+}
+
+#city-input:focus {
+outline: none;
+border-color: var(--primary-color);
+}
+
+.autocomplete-container {
+position: relative;
+}
+
+.autocomplete-list {
+position: absolute;
+top: 100%;
+left: 0;
+right: 0;
+background-color: white;
+border: 1px solid #ddd;
+border-radius: var(--border-radius);
+max-height: 200px;
+overflow-y: auto;
+z-index: 10;
+box-shadow: var(--shadow);
+}
+
+.autocomplete-item {
+padding: 0.8rem;
+cursor: pointer;
+transition: var(--transition);
+}
+
+.autocomplete-item:hover {
+background-color: #f5f5f5;
+}
+
+.error-message {
+color: var(--danger-color);
+font-size: 0.9rem;
+margin-top: 0.5rem;
+display: flex;
+align-items: center;
+gap: 0.3rem;
+}
+
+.modal-actions {
+display: flex;
+justify-content: flex-end;
+gap: 1rem;
+margin-top: 2rem;
+}
+
+.app-footer {
+background-color: rgba(255, 255, 255, 0.95);
+padding: 1rem 0;
+text-align: center;
+color: var(--gray-color);
+font-size: 0.9rem;
+}
+
+.footer-content p {
+margin: 0.3rem 0;
+}
+
+.hidden {
+display: none !important;
+}
+
+.geo-prompt-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    text-align: center;
+    min-height: 60vh;
+}
+
+.geo-prompt-content {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.geo-prompt-content i {
+    font-size: 4rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.geo-prompt-content h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--dark-color);
+}
+
+.geo-prompt-content p {
+    color: var(--gray-color);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.geo-prompt-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
